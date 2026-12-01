@@ -8,7 +8,7 @@ import {
   PhoneIcon,
   WhatsAppIcon,
 } from "../Icons/Icons";
-import { site } from "@/data/site";
+import { site as defaultSite } from "@/data/site";
 import { categories } from "@/data/properties";
 import { buildWhatsAppUrl } from "@/lib/links";
 import shared from "@/styles/shared.module.css";
@@ -27,7 +27,7 @@ const quickLinks = [
 
 const currentYear = new Date().getFullYear();
 
-export default function Footer() {
+export default function Footer({ site = defaultSite }) {
   return (
     <footer className={styles.footer}>
       <div className={shared.container}>
@@ -94,7 +94,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href={buildWhatsAppUrl()}
+                  href={buildWhatsAppUrl(site.whatsappMessage, site)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.contactLink}

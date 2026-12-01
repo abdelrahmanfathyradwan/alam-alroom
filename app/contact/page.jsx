@@ -10,7 +10,7 @@ import {
   WhatsAppIcon,
   YouTubeIcon,
 } from "@/components/Icons/Icons";
-import { site } from "@/data/site";
+import { getSiteContent } from "@/lib/data";
 import { buildWhatsAppUrl } from "@/lib/links";
 import shared from "@/styles/shared.module.css";
 import styles from "./page.module.css";
@@ -26,27 +26,29 @@ const socialIcons = {
   youtube: YouTubeIcon,
 };
 
-const infoRows = [
-  {
-    icon: MailIcon,
-    label: "البريد الإلكتروني",
-    value: site.email,
-    href: `mailto:${site.email}`,
-  },
-  {
-    icon: MapPinIcon,
-    label: "عنوان المكتب",
-    value: site.address,
-  },
-  {
-    icon: ClockIcon,
-    label: "ساعات العمل",
-    value: site.workingHours,
-    note: site.workingHoursFriday,
-  },
-];
+export default async function ContactPage() {
+  const { site } = await getSiteContent();
 
-export default function ContactPage() {
+  const infoRows = [
+    {
+      icon: MailIcon,
+      label: "البريد الإلكتروني",
+      value: site.email,
+      href: `mailto:${site.email}`,
+    },
+    {
+      icon: MapPinIcon,
+      label: "عنوان المكتب",
+      value: site.address,
+    },
+    {
+      icon: ClockIcon,
+      label: "ساعات العمل",
+      value: site.workingHours,
+      note: site.workingHoursFriday,
+    },
+  ];
+
   return (
     <>
       <PageHero

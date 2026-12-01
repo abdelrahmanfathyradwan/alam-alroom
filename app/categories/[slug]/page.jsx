@@ -4,12 +4,9 @@ import PageHero from "@/components/PageHero/PageHero";
 import ListingsBrowser from "@/components/ListingsBrowser/ListingsBrowser";
 import ListingSkeleton from "@/components/ListingSkeleton/ListingSkeleton";
 import ContactCta from "@/components/ContactCta/ContactCta";
-import { categories, properties } from "@/data/properties";
-import {
-  getCategoryBySlug,
-  getCategoryCount,
-  getTypeLabel,
-} from "@/lib/properties";
+import { categories } from "@/data/properties";
+import { getAllProperties, getCategoryCountAsync } from "@/lib/data";
+import { getCategoryBySlug, getTypeLabel } from "@/lib/properties";
 import shared from "@/styles/shared.module.css";
 import styles from "./page.module.css";
 
@@ -44,6 +41,11 @@ export default async function CategoryPage({ params }) {
     notFound();
   }
 
+  const [properties, categoryCount] = await Promise.all([
+    getAllProperties(),
+    getCategoryCountAsync(category),
+  ]);
+
   return (
     <>
       <PageHero
@@ -58,7 +60,7 @@ export default async function CategoryPage({ params }) {
       >
         <div className={styles.meta}>
           <span className={styles.metaItem}>
-            {countLabel(getCategoryCount(category))}
+            {countLabel(categoryCount)}
           </span>
           {category.types.map((type) => (
             <span key={type} className={styles.metaItem}>

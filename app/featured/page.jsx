@@ -3,7 +3,7 @@ import PageHero from "@/components/PageHero/PageHero";
 import ListingsBrowser from "@/components/ListingsBrowser/ListingsBrowser";
 import ListingSkeleton from "@/components/ListingSkeleton/ListingSkeleton";
 import ContactCta from "@/components/ContactCta/ContactCta";
-import { getFeaturedProperties } from "@/lib/properties";
+import { getFeaturedPropertiesAsync } from "@/lib/data";
 import shared from "@/styles/shared.module.css";
 import styles from "./page.module.css";
 
@@ -13,8 +13,8 @@ export const metadata = {
     "مجموعة مختارة من أرقى العقارات المتاحة في مصر، تجمع بين الموقع المميز والتصميم الراقي والقيمة الاستثمارية.",
 };
 
-export default function FeaturedPage() {
-  const featuredProperties = getFeaturedProperties();
+export default async function FeaturedPage() {
+  const featuredProperties = await getFeaturedPropertiesAsync();
 
   return (
     <>

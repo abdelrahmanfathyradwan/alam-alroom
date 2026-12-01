@@ -2,7 +2,8 @@ import { Cairo, Tajawal } from "next/font/google";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat/WhatsAppFloat";
-import { site } from "@/data/site";
+import { site as staticSite } from "@/data/site";
+import { getSiteContent } from "@/lib/data";
 import "./globals.css";
 import styles from "./layout.module.css";
 
@@ -22,11 +23,11 @@ const tajawal = Tajawal({
 export const metadata = {
   metadataBase: new URL("https://alamal-realestate.com"),
   title: {
-    default: `${site.name} | عقارات فاخرة في مصر`,
-    template: `%s | ${site.name}`,
+    default: `${staticSite.name} | عقارات فاخرة في مصر`,
+    template: `%s | ${staticSite.name}`,
   },
-  description: site.description,
-  applicationName: site.name,
+  description: staticSite.description,
+  applicationName: staticSite.name,
   keywords: [
     "عقارات مصر",
     "شقق للبيع",
@@ -39,14 +40,14 @@ export const metadata = {
   openGraph: {
     type: "website",
     locale: "ar_EG",
-    siteName: site.name,
-    title: `${site.name} | عقارات فاخرة في مصر`,
-    description: site.description,
+    siteName: staticSite.name,
+    title: `${staticSite.name} | عقارات فاخرة في مصر`,
+    description: staticSite.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} | عقارات فاخرة في مصر`,
-    description: site.description,
+    title: `${staticSite.name} | عقارات فاخرة في مصر`,
+    description: staticSite.description,
   },
 };
 
@@ -56,19 +57,21 @@ export const viewport = {
   themeColor: "#11171C",
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const { site } = await getSiteContent();
+
   return (
     <html lang="ar" dir="rtl" className={`${cairo.variable} ${tajawal.variable}`}>
       <body className={styles.body}>
         <a href="#main-content" className={styles.skipLink}>
           تجاوز إلى المحتوى الرئيسي
         </a>
-        <Header />
+        <Header site={site} />
         <main id="main-content" className={styles.main}>
           {children}
         </main>
-        <Footer />
-        <WhatsAppFloat />
+        <Footer site={site} />
+        <WhatsAppFloat site={site} />
       </body>
     </html>
   );

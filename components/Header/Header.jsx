@@ -13,7 +13,7 @@ import {
   ChevronDownIcon,
   WhatsAppIcon,
 } from "../Icons/Icons";
-import { navLinks, site } from "@/data/site";
+import { navLinks, site as defaultSite } from "@/data/site";
 import { buildWhatsAppUrl } from "@/lib/links";
 import shared from "@/styles/shared.module.css";
 import styles from "./Header.module.css";
@@ -31,7 +31,7 @@ function isActiveLink(pathname, href) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export default function Header() {
+export default function Header({ site = defaultSite }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -218,7 +218,7 @@ export default function Header() {
                 اتصل الآن
               </Button>
               <Button
-                href={buildWhatsAppUrl()}
+                href={buildWhatsAppUrl(site.whatsappMessage, site)}
                 variant="primary"
                 size="sm"
                 target="_blank"
@@ -307,7 +307,7 @@ export default function Header() {
                 <span dir="ltr">{site.phoneDisplay}</span>
               </Button>
               <Button
-                href={buildWhatsAppUrl()}
+                href={buildWhatsAppUrl(site.whatsappMessage, site)}
                 variant="whatsapp"
                 fullWidth
                 target="_blank"

@@ -4,7 +4,7 @@ import PageHero from "@/components/PageHero/PageHero";
 import ContactCta from "@/components/ContactCta/ContactCta";
 import { ArrowLeftIcon } from "@/components/Icons/Icons";
 import { categories } from "@/data/properties";
-import { getCategoryCount } from "@/lib/properties";
+import { getAllProperties } from "@/lib/data";
 import shared from "@/styles/shared.module.css";
 import styles from "./page.module.css";
 
@@ -16,7 +16,12 @@ export const metadata = {
 
 const countLabel = (count) => (count >= 11 ? `${count} عقارًا` : `${count} عقارات`);
 
-export default function CategoriesPage() {
+export default async function CategoriesPage() {
+  const allProperties = await getAllProperties();
+  const getCategoryCount = (category) =>
+    allProperties.filter((property) => category.types.includes(property.type))
+      .length;
+
   return (
     <>
       <PageHero

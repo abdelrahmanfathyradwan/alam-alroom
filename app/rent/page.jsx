@@ -3,7 +3,7 @@ import PageHero from "@/components/PageHero/PageHero";
 import ListingsBrowser from "@/components/ListingsBrowser/ListingsBrowser";
 import ListingSkeleton from "@/components/ListingSkeleton/ListingSkeleton";
 import ContactCta from "@/components/ContactCta/ContactCta";
-import { getPropertiesByPurpose } from "@/lib/properties";
+import { getPropertiesByPurposeAsync } from "@/lib/data";
 import shared from "@/styles/shared.module.css";
 import styles from "./page.module.css";
 
@@ -13,8 +13,8 @@ export const metadata = {
     "تصفح شققًا وفيلات ومكاتب ومحالًا للإيجار بمواقع مميزة في القاهرة الجديدة والمعادي والساحل الشمالي والعين السخنة.",
 };
 
-export default function RentPage() {
-  const rentProperties = getPropertiesByPurpose("rent");
+export default async function RentPage() {
+  const rentProperties = await getPropertiesByPurposeAsync("rent");
 
   return (
     <>

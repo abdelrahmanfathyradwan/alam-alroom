@@ -21,14 +21,13 @@ import {
   TagIcon,
   WhatsAppIcon,
 } from "@/components/Icons/Icons";
-import { properties } from "@/data/properties";
-import { site } from "@/data/site";
 import {
-  getPropertyById,
-  getPurposeLabel,
-  getSimilarProperties,
-  getTypeLabel,
-} from "@/lib/properties";
+  getAllProperties,
+  getPropertyByIdAsync,
+  getSimilarPropertiesAsync,
+  getSiteContent,
+} from "@/lib/data";
+import { getPurposeLabel, getTypeLabel } from "@/lib/properties";
 import { formatArea, formatDate, getPriceParts } from "@/lib/format";
 import { buildMapUrl, buildPropertyWhatsAppUrl } from "@/lib/links";
 import shared from "@/styles/shared.module.css";
@@ -37,13 +36,14 @@ import styles from "./page.module.css";
 // All properties come from generateStaticParams; unknown ids fall through to notFound().
 export const instant = false;
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const properties = await getAllProperties();
   return properties.map((property) => ({ id: property.id }));
 }
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
-  const property = getPropertyById(id);
+  const property = await getPropertyByIdAsync(id);
 
   if (!property) {
     return { title: "عقار غير موجود" };
@@ -62,14 +62,17 @@ export async function generateMetadata({ params }) {
 
 export default async function PropertyDetailsPage({ params }) {
   const { id } = await params;
-  const property = getPropertyById(id);
+  const property = await getPropertyByIdAsync(id);
 
   if (!property) {
     notFound();
   }
 
   const { amount, currency, suffix } = getPriceParts(property);
-  const similarProperties = getSimilarProperties(property, 3);
+  const [similarProperties, { site }] = await Promise.all([
+    getSimilarPropertiesAsync(property, 3),
+    getSiteContent(),
+  ]);
   const mapEmbedUrl = `https://www.google.com/maps?q=${property.coordinates.lat},${property.coordinates.lng}&hl=ar&z=15&output=embed`;
 
   const specs = [

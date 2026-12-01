@@ -8,7 +8,7 @@ import {
   PhoneIcon,
   WhatsAppIcon,
 } from "@/components/Icons/Icons";
-import { services, site, whyChoose } from "@/data/site";
+import { getSiteContent } from "@/lib/data";
 import { buildWhatsAppUrl } from "@/lib/links";
 import shared from "@/styles/shared.module.css";
 import styles from "./page.module.css";
@@ -19,7 +19,9 @@ export const metadata = {
     "خدمات عقارية متكاملة: بيع وشراء وتأجير العقارات، استشارات عقارية، تسويق، إدارة أملاك وتقييم عقاري في مصر.",
 };
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const { services, site, whyChoose } = await getSiteContent();
+
   return (
     <>
       <PageHero

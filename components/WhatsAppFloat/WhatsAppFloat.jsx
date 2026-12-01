@@ -1,11 +1,12 @@
+import { site as defaultSite } from "@/data/site";
 import { buildWhatsAppUrl } from "@/lib/links";
 import { WhatsAppIcon } from "../Icons/Icons";
 import styles from "./WhatsAppFloat.module.css";
 
-export default function WhatsAppFloat() {
+export default function WhatsAppFloat({ site = defaultSite }) {
   return (
     <a
-      href={buildWhatsAppUrl()}
+      href={buildWhatsAppUrl(site.whatsappMessage, site)}
       target="_blank"
       rel="noopener noreferrer"
       className={styles.float}

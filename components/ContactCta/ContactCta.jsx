@@ -1,14 +1,16 @@
 import Button from "../Button/Button";
 import { PhoneIcon, WhatsAppIcon } from "../Icons/Icons";
-import { site } from "@/data/site";
+import { getSiteContent } from "@/lib/data";
 import { buildWhatsAppUrl } from "@/lib/links";
 import shared from "@/styles/shared.module.css";
 import styles from "./ContactCta.module.css";
 
-export default function ContactCta({
+export default async function ContactCta({
   title = "هل تبحث عن عقارك المثالي؟",
   description = "فريقنا جاهز لمساعدتك في بيع أو شراء أو استئجار عقارك، بخطوات واضحة وبأفضل الشروط. تواصل معنا اليوم.",
 }) {
+  const { site } = await getSiteContent();
+
   return (
     <section className={shared.section}>
       <div className={shared.container}>
@@ -24,7 +26,7 @@ export default function ContactCta({
               اتصل الآن
             </Button>
             <Button
-              href={buildWhatsAppUrl()}
+              href={buildWhatsAppUrl(site.whatsappMessage, site)}
               variant="whatsapp"
               size="lg"
               target="_blank"

@@ -14,22 +14,37 @@ import {
   QuoteIcon,
   StarIcon,
 } from "@/components/Icons/Icons";
-import { services, site, stats, testimonials, whyChoose } from "@/data/site";
+import { testimonials } from "@/data/site";
 import { categories } from "@/data/properties";
 import {
-  getCategoryCount,
-  getFeaturedProperties,
-  getPropertiesByPurpose,
-} from "@/lib/properties";
+  getAllProperties,
+  getFeaturedPropertiesAsync,
+  getPropertiesByPurposeAsync,
+  getSiteContent,
+} from "@/lib/data";
 import shared from "@/styles/shared.module.css";
 import styles from "./page.module.css";
 
 const countLabel = (count) => (count >= 11 ? `${count} عقارًا` : `${count} عقارات`);
 
-export default function HomePage() {
-  const featuredProperties = getFeaturedProperties();
-  const saleProperties = getPropertiesByPurpose("sale");
-  const rentProperties = getPropertiesByPurpose("rent");
+export default async function HomePage() {
+  const [
+    allProperties,
+    featuredProperties,
+    saleProperties,
+    rentProperties,
+    { site, hero, services, stats, whyChoose },
+  ] = await Promise.all([
+    getAllProperties(),
+    getFeaturedPropertiesAsync(),
+    getPropertiesByPurposeAsync("sale"),
+    getPropertiesByPurposeAsync("rent"),
+    getSiteContent(),
+  ]);
+
+  const getCategoryCount = (category) =>
+    allProperties.filter((property) => category.types.includes(property.type))
+      .length;
 
   return (
     <>
@@ -45,16 +60,12 @@ export default function HomePage() {
         <div className={styles.heroOverlay} aria-hidden="true" />
         <div className={shared.container}>
           <div className={styles.heroContent}>
-            <span className={styles.eyebrow}>وسيطك العقاري الموثوق في مصر</span>
+            <span className={styles.eyebrow}>{hero.eyebrow}</span>
             <h1 className={styles.heroTitle}>
-              اعثر على العقار الذي
-              <span className={styles.highlight}> يليق بطموحك</span>
+              {hero.title}
+              <span className={styles.highlight}> {hero.highlight}</span>
             </h1>
-            <p className={styles.heroText}>
-              من قلب مرسى مطروح إلى أرقى مواقع مصر، نقدم لك عقارات فاخرة
-              مختارة بعناية واستشارات موثوقة من خبراء يعرفون السوق المصري حق
-              المعرفة.
-            </p>
+            <p className={styles.heroText}>{hero.text}</p>
             <div className={styles.heroActions}>
               <Button href="/properties" variant="primary" size="lg">
                 تصفح العقارات

@@ -3,7 +3,7 @@ import PageHero from "@/components/PageHero/PageHero";
 import ListingsBrowser from "@/components/ListingsBrowser/ListingsBrowser";
 import ListingSkeleton from "@/components/ListingSkeleton/ListingSkeleton";
 import ContactCta from "@/components/ContactCta/ContactCta";
-import { getPropertiesByPurpose } from "@/lib/properties";
+import { getPropertiesByPurposeAsync } from "@/lib/data";
 import shared from "@/styles/shared.module.css";
 import styles from "./page.module.css";
 
@@ -13,8 +13,8 @@ export const metadata = {
     "تصفح عقارات للبيع في القاهرة الجديدة والشيخ زايد والعلمين والساحل الشمالي مع تفاصيل كاملة وأسعار تنافسية.",
 };
 
-export default function SalePage() {
-  const saleProperties = getPropertiesByPurpose("sale");
+export default async function SalePage() {
+  const saleProperties = await getPropertiesByPurposeAsync("sale");
 
   return (
     <>

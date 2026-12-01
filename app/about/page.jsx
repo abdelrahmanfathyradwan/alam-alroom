@@ -11,15 +11,8 @@ import {
   HandshakeIcon,
   Icon,
 } from "@/components/Icons/Icons";
-import {
-  mission,
-  processSteps,
-  site,
-  stats,
-  values,
-  vision,
-  whyChoose,
-} from "@/data/site";
+import { processSteps, values } from "@/data/site";
+import { getSiteContent } from "@/lib/data";
 import shared from "@/styles/shared.module.css";
 import styles from "./page.module.css";
 
@@ -29,7 +22,9 @@ export const metadata = {
     "تعرف على علم الروم: خبرة تمتد لأكثر من 17 عامًا في السوق العقاري المصري، ورؤية قائمة على الثقة والشفافية والاحترافية.",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const { mission, site, stats, vision, whyChoose } = await getSiteContent();
+
   return (
     <>
       <PageHero
