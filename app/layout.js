@@ -21,7 +21,7 @@ const tajawal = Tajawal({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://alamal-realestate.com"),
+  metadataBase: new URL("https://alam-alroom.com"),
   title: {
     default: `${staticSite.name} | عقارات فاخرة في مصر`,
     template: `%s | ${staticSite.name}`,

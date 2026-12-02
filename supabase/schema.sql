@@ -34,7 +34,11 @@ create table if not exists public.site_settings (
   updated_at timestamptz not null default now()
 );
 
--- 3) Enable Row Level Security
+-- 3) Grant table permissions & Enable Row Level Security
+grant usage on schema public to anon, authenticated;
+grant select on public.properties, public.site_settings to anon, authenticated;
+grant insert, update, delete on public.properties, public.site_settings to authenticated;
+
 alter table public.properties enable row level security;
 alter table public.site_settings enable row level security;
 
